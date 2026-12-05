@@ -2,6 +2,7 @@
 name = "embree4-sys"
 version = "0.0.13"
 edition = "2021"
+rust-version = "1.82"
 description = "FFI bindings for Intel's Embree 4 high-performance ray tracing library."
 keywords = ["intel", "embree", "ray", "tracing", "bvh"]
 categories = ["external-ffi-bindings", "graphics", "rendering", "multimedia"]
