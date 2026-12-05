@@ -10,7 +10,7 @@ fn main() {
 
     let bindings = bindgen::Builder::default()
         .header(format!("{}", wrapper_path.display()))
-        .parse_callbacks(Box::new(bindgen::CargoCallbacks))
+        .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()))
         .allowlist_function("rtc.*")
         .allowlist_type("RTC.*")
         .allowlist_var("RTC.*")
