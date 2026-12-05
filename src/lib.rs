@@ -124,6 +124,7 @@ impl Default for RTCHit {
             primID: Default::default(),
             geomID: RTC_INVALID_GEOMETRY_ID,
             instID: [RTC_INVALID_GEOMETRY_ID],
+            instPrimID: [RTC_INVALID_GEOMETRY_ID],
         }
     }
 }
@@ -139,6 +140,7 @@ impl Default for RTCHit4 {
             primID: Default::default(),
             geomID: [RTC_INVALID_GEOMETRY_ID; 4],
             instID: [[RTC_INVALID_GEOMETRY_ID; 4]],
+            instPrimID: [[RTC_INVALID_GEOMETRY_ID; 4]],
         }
     }
 }
@@ -154,6 +156,7 @@ impl Default for RTCHit8 {
             primID: Default::default(),
             geomID: [RTC_INVALID_GEOMETRY_ID; 8],
             instID: [[RTC_INVALID_GEOMETRY_ID; 8]],
+            instPrimID: [[RTC_INVALID_GEOMETRY_ID; 8]],
         }
     }
 }
@@ -169,6 +172,7 @@ impl Default for RTCHit16 {
             primID: Default::default(),
             geomID: [RTC_INVALID_GEOMETRY_ID; 16],
             instID: [[RTC_INVALID_GEOMETRY_ID; 16]],
+            instPrimID: [[RTC_INVALID_GEOMETRY_ID; 16]],
         }
     }
 }
