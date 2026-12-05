@@ -1,6 +1,6 @@
 [package]
 name = "embree4-sys"
-version = "0.0.14"
+version = "0.0.15"
 edition = "2021"
 rust-version = "1.82"
 description = "FFI bindings for Intel's Embree 4 high-performance ray tracing library."
