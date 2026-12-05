@@ -26,13 +26,16 @@ jobs:
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           components: clippy
-      - name: Install Embree 4 runtime and libclang
+      - name: Install Embree 4.5.0 runtime and libclang
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clang libclang-dev libembree4-4
-          so=$(ldconfig -p | awk '/libembree4\.so\.4 /{print $NF; exit}')
-          test -n "$so"
-          sudo ln -sf "$so" /usr/lib/x86_64-linux-gnu/libembree4.so
+          sudo apt-get install -y --no-install-recommends clang libclang-dev
+          curl -sSL -o "$RUNNER_TEMP/embree.tar.gz" \
+            https://github.com/RenderKit/embree/releases/download/v4.5.0/embree-4.5.0.x86_64.linux.tar.gz
+          mkdir -p "$RUNNER_TEMP/embree"
+          tar xzf "$RUNNER_TEMP/embree.tar.gz" -C "$RUNNER_TEMP/embree" lib64/
+          echo "LIBRARY_PATH=$RUNNER_TEMP/embree/lib64" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/embree/lib64" >> "$GITHUB_ENV"
       - run: cargo build --all-targets --locked
       - uses: clechasseur/rs-clippy-check@v6.1.2
         with:
@@ -48,13 +51,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions-rust-lang/setup-rust-toolchain@v2
-      - name: Install Embree 4 runtime and libclang
+      - name: Install Embree 4.5.0 runtime and libclang
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clang libclang-dev libembree4-4
-          so=$(ldconfig -p | awk '/libembree4\.so\.4 /{print $NF; exit}')
-          test -n "$so"
-          sudo ln -sf "$so" /usr/lib/x86_64-linux-gnu/libembree4.so
+          sudo apt-get install -y --no-install-recommends clang libclang-dev
+          curl -sSL -o "$RUNNER_TEMP/embree.tar.gz" \
+            https://github.com/RenderKit/embree/releases/download/v4.5.0/embree-4.5.0.x86_64.linux.tar.gz
+          mkdir -p "$RUNNER_TEMP/embree"
+          tar xzf "$RUNNER_TEMP/embree.tar.gz" -C "$RUNNER_TEMP/embree" lib64/
+          echo "LIBRARY_PATH=$RUNNER_TEMP/embree/lib64" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/embree/lib64" >> "$GITHUB_ENV"
       - name: Publish to crates.io
         run: cargo publish --locked
         env:
