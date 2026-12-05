@@ -8,5 +8,5 @@ Bindings are generated via
 [rust-bindgen](https://github.com/rust-lang/rust-bindgen).
 
 A valid Embree installation is required. See
-[Installation of Embree](https://github.com/embree/embree#installation-of-embree)
+[Installation of Embree](https://github.com/RenderKit/embree#installation-of-embree)
 from the Embree docs.
