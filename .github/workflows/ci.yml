@@ -34,7 +34,7 @@ jobs:
           test -n "$so"
           sudo ln -sf "$so" /usr/lib/x86_64-linux-gnu/libembree4.so
       - run: cargo build --all-targets --locked
-      - uses: clechasseur/rs-clippy-check@v6.1.2
+      - uses: clechasseur/rs-clippy-check@v6.1.3
         with:
           args: --all-targets --locked -- -D warnings
       - run: cargo test --locked
